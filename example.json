@@ -1,0 +1,39 @@
+{
+  "requirements": [
+    {
+      "id": "login",
+      "weight": 5,
+      "domains": 2
+    },
+    {
+      "id": "sync",
+      "weight": 2,
+      "domains": 1
+    }
+  ],
+  "tests": [
+    {
+      "id": "UI",
+      "minutes": 3,
+      "domain": "prod-like",
+      "covers": "login"
+    },
+    {
+      "id": "API",
+      "minutes": 4,
+      "domain": "prod-like",
+      "covers": "login,sync"
+    },
+    {
+      "id": "device",
+      "minutes": 6,
+      "domain": "mobile",
+      "covers": "login"
+    }
+  ],
+  "plan": [
+    {
+      "minutes": 10
+    }
+  ]
+}

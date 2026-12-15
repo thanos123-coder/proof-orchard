@@ -1,0 +1,58 @@
+{
+  "title": "The device run takes longer",
+  "note": "Increase the device run from 6 to 7 minutes. API runs alone, leaving login short by one independent domain with 5 points of exposure.",
+  "input": {
+    "requirements": [
+      {
+        "id": "login",
+        "weight": 5,
+        "domains": 2
+      },
+      {
+        "id": "sync",
+        "weight": 2,
+        "domains": 1
+      }
+    ],
+    "tests": [
+      {
+        "id": "UI",
+        "minutes": 3,
+        "domain": "prod-like",
+        "covers": "login"
+      },
+      {
+        "id": "API",
+        "minutes": 4,
+        "domain": "prod-like",
+        "covers": "login,sync"
+      },
+      {
+        "id": "device",
+        "minutes": 7,
+        "domain": "mobile",
+        "covers": "login"
+      }
+    ],
+    "plan": [
+      {
+        "minutes": 10
+      }
+    ]
+  },
+  "table": "coverage",
+  "expected": [
+    {
+      "id": "login",
+      "domains": "prod-like",
+      "missing": 1,
+      "exposure": 5
+    },
+    {
+      "id": "sync",
+      "domains": "prod-like",
+      "missing": 0,
+      "exposure": 0
+    }
+  ]
+}

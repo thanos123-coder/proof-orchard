@@ -1,0 +1,34 @@
+{
+  "name": "Proof Orchard",
+  "slug": "proof-orchard",
+  "job": "Choose evidence to rerun before a release when test time is scarce and some protections must be independent.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A release manager has 10 minutes to validate a change. Two fast checks use the same test backend, so passing both provides only one independent line of evidence.",
+  "tables": {
+    "requirements": "id names a behavior, weight is positive importance, domains is the number of independent environments desired. The id field cannot contain commas or leading or trailing whitespace.",
+    "tests": "id identifies a test, minutes is runtime, domain is its environment and covers lists comma-separated behavior IDs.",
+    "plan": "One row supplies available minutes."
+  },
+  "method": "Track distinct domains per requirement. Repeatedly choose the affordable test with highest weighted remaining gain per minute, breaking ties in input order. Stop at no gain and record residual weight for every unmet domain.",
+  "handoff": "Run the selected tests in sequence. Review the uncovered list with the release owner. Increase the time limit to see when a second environment becomes affordable.",
+  "limits": "Greedy ordering may miss a better combination. Domain labels express assumptions about independence. No tests run automatically.",
+  "checks": "Two tests in the same domain do not earn duplicate credit. Zero budget leaves all requirements uncovered. Unknown requirements are rejected.",
+  "pilot": "Compare weighted independent coverage at equal runtime against the previous fixed smoke suite.",
+  "review": {
+    "change": "The recommended subset now has a requirement-by-requirement exposure ledger alongside the original greedy result.",
+    "guide": "Compare selectedCoverage and coverage by requirement ID to confirm which evidence domains change before adopting the recommendation.",
+    "test": "Two checks lasting 0.1 and 0.2 minutes fit a 0.3-minute budget and satisfy two distinct required domains.",
+    "limit": "The objective credits a domain only up to the requirement’s target count. Additional checks may add other operational value."
+  },
+  "upgrade": {
+    "table": "comparison",
+    "title": "Check the cost of greedy selection",
+    "guide": "Compare the weighted evidence covered at the same time budget. Open recommendation to see the chosen individual checks and their domains. The method indicates whether the optimum was verified.",
+    "example": "A six-minute budget with tests worth 7, 5 and 5 taking 4, 3 and 3 minutes favors the last two together, saving 3 points of exposure.",
+    "change": "Added exact subset comparison with independent evidence domains and an exportable test selection.",
+    "limit": "Exact search is limited to 18 tests and five million estimated coverage operations. Larger suites keep the greedy plan."
+  },
+  "tip": "Use one domain name for tests sharing a failure source. Extra tests in that domain cannot fill a requirement for independent evidence."
+}
